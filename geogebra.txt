@@ -1,0 +1,6 @@
+f(x, y) = -x*y
+SlopeField(f)
+A = (0, 2)
+SolveODE(f, A)
+SolveODE(f, x(A), y(A), 5, 0.1)
+SolveODE(f, x(A), y(A), -5, 0.1)
