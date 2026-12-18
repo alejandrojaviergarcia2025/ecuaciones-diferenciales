@@ -54,15 +54,15 @@ def main():
     largo = np.hypot(1, m)
     ax.quiver(gx, gy, 1 / largo, m / largo, angles="xy", pivot="mid",
               headwidth=0, headlength=0, headaxislength=0,
-              color="#1D9E75", width=0.002, scale=38)
+              color="#7fa3d1", width=0.002, scale=38)
 
     # Otras soluciones de la misma familia
     for y0 in (-2, -1, 0, 1):
-        ax.plot(*curva(0, y0), color="#878787", lw=1.2)
+        ax.plot(*curva(0, y0), color="#46699c", lw=1.2)
 
     # Solución que pasa por el punto inicial
     x, y = curva(X0, Y0)
-    ax.plot(x, y, color="#534AB7", lw=3, label="Solución")
+    ax.plot(x, y, color="#123c8c", lw=3, label="Solución")
     ax.plot(X0, Y0, "o", color="#D85A30", ms=9, label="Punto inicial")
 
     ax.set(xlim=(-4.2, 4.2), ylim=(-2.7, 2.7), xlabel="x", ylabel="y",
