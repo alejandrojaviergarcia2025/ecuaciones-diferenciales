@@ -2,14 +2,16 @@
 
 Guía visual de ecuaciones diferenciales ordinarias: cómo resolverlas, cómo leer la curva solución y sus puntos, y cómo graficarlas en GeoGebra y Python.
 
+**[Abrir la guía completa](https://alejandrojaviergarcia2025.github.io/ecuaciones-diferenciales/)**: todos los métodos con ejemplos, gráfico interactivo, circuitos RC y RLC, y 12 ejercicios con solución. Este README es el resumen.
+
 ![Campo de direcciones y curvas solución](campo.png)
 
 ## Contenido
 
 | Archivo | Qué es |
 |---|---|
-| `README.md` | Esta guía |
-| `index.html` | Gráfico interactivo: mueve el punto y mira la curva |
+| `README.md` | Este resumen |
+| `index.html` | Guía completa con gráfico interactivo |
 | `campo.py` | Dibuja el campo y compara la solución numérica con la exacta |
 | `geogebra.txt` | Comandos para pegar en GeoGebra |
 | `requirements.txt` | Librerías de Python |
@@ -72,6 +74,7 @@ Revísalos en este orden y usa el primero que encaje.
 | $y' = g(x)h(y)$ | Separables | $\frac{dy}{h(y)} = g(x)dx$ |
 | $y' + P(x)y = Q(x)$ | Factor integrante | $\mu = e^{\int P dx}$ |
 | $M dx + N dy = 0$ con $M_y = N_x$ | Exacta | Busca $F$ con $F_x = M$ y $F_y = N$ |
+| $y' + P(x)y = Q(x)y^n$ | Bernoulli | $v = y^{1-n}$ |
 | $ay'' + by' + cy = 0$ | Ecuación característica | $ar^2 + br + c = 0$ |
 
 ## 4. Los puntos de la curva
@@ -110,7 +113,7 @@ El programa crea `campo.png` y muestra el error entre la solución numérica (Ru
 
 ## 7. Ejercicio
 
-Resuelve $y' = 2xy$ con $y(0) = 3$. Halla la solución y comprueba tu respuesta derivando.
+Resuelve $y' = 2xy$ con $y(0) = 3$. Halla la solución y comprueba tu respuesta derivando. En la guía completa hay 11 ejercicios más, todos con solución.
 
 ## Fuentes
 

@@ -3,125 +3,507 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Campo de direcciones interactivo</title>
+<title>Ecuaciones diferenciales: guía para tutorías</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
 <style>
-:root { color-scheme: light; --fondo: #fff; --texto: #123c8c; --suave: #46597a; --caja: #eaf0f8; --eje: #8a9ab5; }
-body { margin: 0 auto; max-width: 820px; padding: 24px 16px; background: var(--fondo); color: var(--texto); font: 16px/1.6 system-ui, sans-serif; }
-h1 { font-size: 26px; margin: 0 0 8px; }
-.fila { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0; }
-select, button { font: inherit; padding: 6px 12px; border: 1px solid #123c8c; border-radius: 6px; background: #fff; color: #123c8c; }
-button { background: #123c8c; color: #fff; cursor: pointer; }
-svg { display: block; width: 100%; touch-action: none; cursor: crosshair; }
-svg text { fill: var(--suave); font-size: 12px; }
-.datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 16px; }
-.datos div { background: var(--caja); border-radius: 8px; padding: 12px 16px; }
-.datos span { display: block; color: var(--suave); font-size: 14px; }
+@font-face { font-family: "Latin Modern"; src: url("https://cdn.jsdelivr.net/npm/latex.css@1.14.0/fonts/LM-regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Latin Modern"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/latex.css@1.14.0/fonts/LM-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Latin Modern"; font-weight: bold; src: url("https://cdn.jsdelivr.net/npm/latex.css@1.14.0/fonts/LM-bold.woff2") format("woff2"); font-display: swap; }
+:root { color-scheme: light; --azul: #123c8c; --texto: #16203a; --suave: #46597a; --caja: #f2f6fc; --linea: #c3d1e8; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; background: #fff; color: var(--texto); font: 19px/1.55 "Latin Modern", "Latin Modern Roman", Georgia, serif; counter-reset: sec ej; }
+main { max-width: 800px; margin: 0 auto; padding: 48px 20px 80px; }
+header { text-align: center; margin-bottom: 36px; }
+h1 { font-size: 38px; line-height: 1.2; font-weight: normal; color: var(--azul); margin: 0 0 10px; }
+header p { margin: 0; color: var(--suave); }
+h2 { counter-increment: sec; counter-reset: sub; font-size: 27px; line-height: 1.25; color: var(--azul); margin: 56px 0 14px; }
+h2::before { content: counter(sec) "\2003"; }
+h3 { counter-increment: sub; font-size: 21px; color: var(--azul); margin: 36px 0 10px; }
+h3::before { content: counter(sec) "." counter(sub) "\2003"; }
+a { color: var(--azul); }
+nav { border-top: 1.5px solid var(--azul); border-bottom: 1.5px solid var(--azul); padding: 14px 0; }
+nav ol { margin: 0; padding-left: 28px; columns: 2; column-gap: 36px; }
+nav a { text-decoration: none; } nav a:hover { text-decoration: underline; }
+.tabla { overflow-x: auto; margin: 18px 0; }
+table { border-collapse: collapse; margin: 0 auto; border-top: 2px solid var(--azul); border-bottom: 2px solid var(--azul); font-size: 17.5px; }
+th { text-align: left; color: var(--azul); border-bottom: 1px solid var(--azul); }
+th, td { padding: 7px 14px; vertical-align: top; }
+[hidden] { display: none !important; }
+.katex { font-size: 1.08em; } td .katex, th .katex { white-space: nowrap; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.caja { background: var(--caja); border: 1px solid var(--linea); padding: 14px 20px; margin: 20px 0; }
+.caja > :first-child { margin-top: 0; } .caja > :last-child { margin-bottom: 0; }
+.ejemplo > p:first-child::before { counter-increment: ej; content: "Ejemplo " counter(ej) ". "; font-weight: bold; color: var(--azul); }
+.def > p:first-child::before { content: "Definición. "; font-weight: bold; color: var(--azul); }
+.teo > p:first-child::before { content: "Teorema. "; font-weight: bold; color: var(--azul); }
+figure { margin: 24px 0; } figcaption { text-align: center; font-size: 17px; color: var(--suave); margin-top: 10px; }
+button, select, input { font: 16px/1.3 system-ui, sans-serif; color: var(--azul); background: #fff; border: 1px solid var(--azul); border-radius: 5px; padding: 8px 12px; }
+button { background: var(--azul); color: #fff; cursor: pointer; } button:hover { background: #0d2e6d; }
+button.claro { background: #fff; color: var(--azul); } button.claro:hover { background: var(--caja); }
+:focus-visible { outline: 3px solid #7fa3d1; outline-offset: 2px; }
+input[type=checkbox], input[type=range] { padding: 0; accent-color: var(--azul); }
+.fila { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 10px 0; font: 16px/1.3 system-ui, sans-serif; }
+.fila label { display: inline-flex; gap: 7px; align-items: center; } #propia { width: 190px; } .num { width: 82px; }
+#error { color: #a32d2d; font: 15px/1.4 system-ui, sans-serif; min-height: 21px; margin: 0; }
+svg { display: block; width: 100%; } #grafico { cursor: crosshair; touch-action: pan-y; } #punto { touch-action: none; cursor: grab; }
+svg text { fill: var(--suave); font: 13px system-ui, sans-serif; }
+.datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--linea); border: 1px solid var(--linea); margin-top: 12px; }
+.datos div { background: #fff; padding: 10px 14px; } .datos div > span { display: block; color: var(--suave); font-size: 16px; }
+details { border-top: 1px solid var(--linea); padding: 10px 0; } summary { cursor: pointer; color: var(--azul); }
+.ejercicios { padding-left: 30px; } .ejercicios > li { margin: 16px 0; } .ejercicios details { border: 0; padding: 4px 0; }
+pre { background: var(--caja); border: 1px solid var(--linea); padding: 14px 16px; overflow-x: auto; font: 15.5px/1.6 ui-monospace, Consolas, monospace; }
+code { font: 0.85em ui-monospace, Consolas, monospace; }
+@media (max-width: 600px) { body { font-size: 18px; } h1 { font-size: 30px; } nav ol { columns: 1; } th, td { padding: 6px 9px; } .caja { padding: 12px 14px; } }
+@media print { body { font-size: 11pt; } main { max-width: none; padding: 0; } .noimp { display: none !important; } .caja, figure, tr, .ejercicios > li { break-inside: avoid; } h2, h3 { break-after: avoid; } }
 </style>
 </head>
 <body>
-<h1>Campo de direcciones</h1>
-<p>Cada rayita celeste es la pendiente y' en ese lugar. Haz clic o arrastra el punto naranja: la curva azul oscuro es la solución que pasa por él.</p>
+<main>
+<header>
+<h1>Ecuaciones diferenciales</h1>
+<p>Guía para tutorías: teoría, métodos, gráficas y ejercicios resueltos</p>
+<div class="fila noimp" style="justify-content:center;margin-top:18px"><button id="pdf" class="claro">Imprimir o guardar en PDF</button></div>
+</header>
+
+<nav aria-label="Contenido"><ol>
+<li><a href="#que-es">Qué es una ecuación diferencial</a></li>
+<li><a href="#campo-dir">Campo de direcciones</a></li>
+<li><a href="#equilibrio">Equilibrio y estabilidad</a></li>
+<li><a href="#elegir">Cómo elegir el método</a></li>
+<li><a href="#primer-orden">Primer orden</a></li>
+<li><a href="#segundo-orden">Segundo orden</a></li>
+<li><a href="#numericos">Métodos numéricos</a></li>
+<li><a href="#circuitos">Aplicación: circuitos</a></li>
+<li><a href="#errores">Errores comunes</a></li>
+<li><a href="#ejercicios">Ejercicios con solución</a></li>
+<li><a href="#geogebra">Cómo hacerlo en GeoGebra</a></li>
+<li><a href="#fuentes">Para seguir estudiando</a></li>
+</ol></nav>
+
+<h2 id="que-es">Qué es una ecuación diferencial</h2>
+<p>Imagina un río: en cada lugar, una flecha te dice hacia dónde va la corriente. Si sueltas un barquito, su camino queda decidido. Una ecuación diferencial da las flechas, y resolverla es encontrar el camino.</p>
+<div class="caja def"><p>Una <em>ecuación diferencial ordinaria</em> (EDO) relaciona una función desconocida $y(x)$ con sus derivadas. La incógnita no es un número, sino una función.</p></div>
+<div class="tabla"><table>
+<tr><th>Término</th><th>Qué significa</th><th>Ejemplo</th></tr>
+<tr><td>Orden</td><td>La derivada más alta que aparece</td><td>$y'' + y = 0$ es de orden 2</td></tr>
+<tr><td>Lineal</td><td>$y$ y sus derivadas van a la primera potencia y no se multiplican entre sí</td><td>$y' + xy = 1$ sí; $y' = y^2$ no</td></tr>
+<tr><td>Solución general</td><td>Toda la familia, con constantes $C$</td><td>$y = Ce^{2x}$</td></tr>
+<tr><td>Condición inicial</td><td>El punto por donde pasa la curva</td><td>$y(0) = 3$</td></tr>
+<tr><td>Solución particular</td><td>La curva que pasa por ese punto</td><td>$y = 3e^{2x}$</td></tr>
+</table></div>
+<h3>Cómo comprobar una solución</h3>
+<p>Deriva tu respuesta y sustitúyela en la ecuación. Si los dos lados quedan iguales, es correcta. Esta prueba sirve con cualquier método.</p>
+<div class="caja ejemplo"><p>¿Es $y = 3e^{2x}$ solución de $y' = 2y$ con $y(0) = 3$?</p>
+$$y' = 6e^{2x} = 2\left(3e^{2x}\right) = 2y, \qquad y(0) = 3e^0 = 3$$
+<p>Sí: cumple la ecuación y la condición inicial.</p></div>
+<h3>¿Siempre hay una sola solución?</h3>
+<div class="caja teo"><p>Si $f(x,y)$ y $\partial f/\partial y$ son continuas cerca de $(x_0, y_0)$, entonces $y' = f(x,y)$ con $y(x_0) = y_0$ tiene una única solución cerca de $x_0$.</p></div>
+<p>Por eso, donde se cumple el teorema, <strong>dos curvas solución nunca se cruzan</strong>. Si falla, puede haber más de una: $y' = 3y^{2/3}$ con $y(0)=0$ tiene como soluciones $y = 0$ y también $y = x^3$.</p>
+
+<h2 id="campo-dir">Campo de direcciones</h2>
+<p>La ecuación $y' = f(x,y)$ da la pendiente en cada punto del plano. Si dibujas una rayita con esa pendiente en muchos puntos, obtienes el campo de direcciones. La curva solución es tangente a las rayitas.</p>
+
+<figure>
+<div class="noimp">
 <div class="fila">
-  <label for="ecuacion">Ecuación</label>
-  <select id="ecuacion">
-    <option value="0">y' = −x·y</option>
-    <option value="1">y' = x − y</option>
-    <option value="2">y' = y(2 − y)</option>
-  </select>
-  <button id="guardar">Guardar curva</button>
-  <button id="borrar">Borrar curvas</button>
+<label>Ecuación <select id="ecuacion"></select></label>
+<label id="caja-propia" hidden>y' = <input id="propia" value="sin(x) - y" autocomplete="off" spellcheck="false"></label>
+</div>
+<p id="error" role="alert"></p>
+<div class="fila">
+<label>x₀ <input id="ix" class="num" type="number" step="0.1" min="-4" max="4"></label>
+<label>y₀ <input id="iy" class="num" type="number" step="0.1" min="-2.4" max="2.4"></label>
+<button id="guardar">Guardar curva</button><button id="borrar" class="claro">Borrar curvas</button>
+</div>
+<div class="fila">
+<label><input type="checkbox" id="ver-iso"> Isóclina</label>
+<label>k = <input type="range" id="k" min="-3" max="3" step="0.5" value="0.5"><output id="k-out">0.5</output></label>
+<label><input type="checkbox" id="ver-euler"> Euler</label>
+<label>h = <input type="range" id="h" min="0.1" max="1" step="0.1" value="0.5"><output id="h-out">0.5</output></label>
+</div>
 </div>
 <svg id="grafico" viewBox="0 0 680 400" role="img" aria-label="Campo de direcciones con punto inicial, tangente y curva solución">
-  <g id="ejes"></g>
-  <g id="campo"></g>
-  <g id="guardadas"></g>
-  <path id="curva" fill="none" stroke="#123c8c" stroke-width="3"/>
-  <line id="tangente" stroke="#D85A30" stroke-width="2" stroke-dasharray="6 4"/>
-  <circle id="punto" r="8" fill="#D85A30"/>
+<g id="ejes"></g><g id="campo"></g><g id="guardadas"></g>
+<path id="iso" fill="none" stroke="#2a8f6d" stroke-width="2.5"/>
+<path id="curva" fill="none" stroke="#123c8c" stroke-width="3"/>
+<path id="euler" fill="none" stroke="#b0268a" stroke-width="2"/>
+<line id="tangente" stroke="#d85a30" stroke-width="2" stroke-dasharray="6 4"/>
+<circle id="punto" r="9" fill="#d85a30"/>
 </svg>
 <div class="datos">
-  <div><span>Punto (x₀, y₀)</span><b id="d-punto"></b></div>
-  <div><span>Pendiente y' ahí</span><b id="d-pendiente"></b></div>
-  <div><span>Solución general</span><b id="d-general"></b></div>
-  <div><span>Constante C</span><b id="d-c"></b></div>
+<div><span>Punto inicial</span><b id="d-punto"></b></div>
+<div><span>Pendiente en ese punto</span><b id="d-pendiente"></b></div>
+<div><span>Solución general</span><b id="d-general"></b></div>
 </div>
+<figcaption>Figura 1. Haz clic o arrastra el punto naranja. La curva azul es la solución, la línea punteada es la tangente, la verde es la isóclina y la morada es la aproximación de Euler.</figcaption>
+</figure>
+
+<h3>Nombres de cada línea</h3>
+<div class="tabla"><table>
+<tr><th>En el gráfico</th><th>Español</th><th>Inglés</th></tr>
+<tr><td>Rayitas celestes</td><td>Segmentos de pendiente</td><td><em>Slope marks</em></td></tr>
+<tr><td>Todas las rayitas</td><td>Campo de direcciones</td><td><em>Slope field, direction field</em></td></tr>
+<tr><td>Curva azul</td><td>Curva solución o integral</td><td><em>Solution curve, integral curve</em></td></tr>
+<tr><td>Punto naranja</td><td>Condición inicial</td><td><em>Initial condition</em></td></tr>
+<tr><td>Línea verde</td><td>Isóclina: puntos con $f(x,y) = k$</td><td><em>Isocline</em></td></tr>
+</table></div>
+<h3>Cómo dibujarlo a mano</h3>
+<ol>
+<li>Busca dónde $f(x,y) = 0$: ahí las rayitas son horizontales.</li>
+<li>Elige otros valores de $k$ y dibuja las isóclinas $f(x,y) = k$.</li>
+<li>Sobre cada isóclina pon rayitas de pendiente $k$.</li>
+<li>Marca el punto inicial y traza la curva siguiendo las rayitas hacia ambos lados.</li>
+</ol>
+<h3>Puntos importantes de la curva</h3>
+<div class="tabla"><table>
+<tr><th>Punto</th><th>Cómo lo hallas</th><th>En $y = 2e^{-x^2/2}$</th></tr>
+<tr><td>Inicial</td><td>Te lo dan; fija $C$</td><td>$(0, 2)$</td></tr>
+<tr><td>Máximo o mínimo</td><td>$y' = 0$ y cambia de signo</td><td>Máximo en $(0, 2)$</td></tr>
+<tr><td>Inflexión</td><td>$y'' = 0$ y cambia de signo</td><td>$(\pm 1,\ 1.21)$</td></tr>
+</table></div>
+
+<h2 id="equilibrio">Equilibrio y estabilidad</h2>
+<p>Si la ecuación es autónoma, $y' = f(y)$, los valores donde $f(y) = 0$ dan soluciones constantes. Son como una pelota quieta: en el fondo de un valle regresa si la mueves (estable); en la cima de una loma se aleja (inestable).</p>
+<div class="caja ejemplo"><p>Analiza $y' = y(2-y)$. Los equilibrios son $y = 0$ y $y = 2$.</p>
+<div class="tabla"><table>
+<tr><th>Zona</th><th>Signo de $y'$</th><th>La solución</th></tr>
+<tr><td>$y \lt 0$</td><td>Negativo</td><td>Baja, se aleja de 0</td></tr>
+<tr><td>$0 \lt y \lt 2$</td><td>Positivo</td><td>Sube, va hacia 2</td></tr>
+<tr><td>$y \gt 2$</td><td>Negativo</td><td>Baja, va hacia 2</td></tr>
+</table></div>
+<p>Entonces $y = 2$ es <strong>estable</strong> y $y = 0$ es <strong>inestable</strong>. Elige esta ecuación en la Figura 1 para verlo.</p></div>
+
+<h2 id="elegir">Cómo elegir el método</h2>
+<p>Hazte estas preguntas en orden y usa el primer método que encaje.</p>
+<div class="tabla"><table>
+<tr><th>¿Se puede escribir así?</th><th>Método</th><th>Primer paso</th></tr>
+<tr><td>$y' = g(x)$</td><td><a href="#directa">Integración directa</a></td><td>Integra</td></tr>
+<tr><td>$y' = g(x)\,h(y)$</td><td><a href="#separables">Separables</a></td><td>$\dfrac{dy}{h(y)} = g(x)\,dx$</td></tr>
+<tr><td>$y' + P(x)\,y = Q(x)$</td><td><a href="#lineal">Factor integrante</a></td><td>$\mu = e^{\int P\,dx}$</td></tr>
+<tr><td>$M\,dx + N\,dy = 0$ con $M_y = N_x$</td><td><a href="#exactas">Exacta</a></td><td>$F = \int M\,dx + g(y)$</td></tr>
+<tr><td>$y' + P(x)\,y = Q(x)\,y^n$</td><td><a href="#bernoulli">Bernoulli</a></td><td>$v = y^{1-n}$</td></tr>
+<tr><td>$ay'' + by' + cy = 0$</td><td><a href="#segundo-orden">Ecuación característica</a></td><td>$ar^2 + br + c = 0$</td></tr>
+<tr><td>Ninguna</td><td><a href="#numericos">Método numérico</a></td><td>Euler o Runge-Kutta</td></tr>
+</table></div>
+
+<h2 id="primer-orden">Primer orden</h2>
+<h3 id="directa">Integración directa</h3>
+<p>Si a la derecha solo hay $x$, integra ambos lados.</p>
+<div class="caja ejemplo"><p>Resuelve $y' = 2x + \cos x$ con $y(0) = 1$.</p>
+$$y = \int (2x + \cos x)\,dx = x^2 + \operatorname{sen} x + C$$
+<p>Con $y(0) = 1$ queda $C = 1$:</p>$$\boxed{y = x^2 + \operatorname{sen} x + 1}$$</div>
+<h3 id="separables">Separables</h3>
+<p>Pon todo lo que tiene $y$ de un lado y todo lo que tiene $x$ del otro. Luego integra.</p>
+<div class="caja ejemplo"><p>Resuelve $y' = -xy$ con $y(0) = 2$.</p>
+$$\begin{aligned}\frac{dy}{y} &= -x\,dx && \text{separa } (y \neq 0)\\[4pt] \ln|y| &= -\frac{x^2}{2} + K && \text{integra}\\[4pt] y &= Ce^{-x^2/2} && \text{despeja } y\\[4pt] 2 &= Ce^0 \;\Rightarrow\; C = 2 && \text{usa el punto}\end{aligned}$$
+$$\boxed{y = 2e^{-x^2/2}}$$</div>
+<p>Al dividir entre $h(y)$ puedes perder soluciones. Revisa siempre los valores donde $h(y) = 0$; aquí, $y = 0$ también es solución.</p>
+<h3 id="lineal">Lineales: factor integrante</h3>
+<p>Multiplicar por $\mu$ convierte el lado izquierdo en la derivada de un producto, que ya sabes integrar.</p>
+$$y' + P(x)\,y = Q(x) \quad\Rightarrow\quad \mu = e^{\int P\,dx} \quad\Rightarrow\quad (\mu y)' = \mu Q$$
+<div class="caja ejemplo"><p>Resuelve $y' + y = x$ con $y(0) = 1$.</p>
+$$\begin{aligned}\mu &= e^{\int 1\,dx} = e^x && \text{factor integrante}\\[4pt] (e^x y)' &= x e^x && \text{multiplica por } \mu\\[4pt] e^x y &= (x-1)e^x + C && \text{integra por partes}\\[4pt] y &= x - 1 + Ce^{-x} && \text{divide entre } e^x\\[4pt] 1 &= -1 + C \;\Rightarrow\; C = 2 && \text{usa el punto}\end{aligned}$$
+$$\boxed{y = x - 1 + 2e^{-x}}$$</div>
+<h3 id="exactas">Exactas</h3>
+<p>Buscas una función $F(x,y)$ con $F_x = M$ y $F_y = N$. La solución es $F(x,y) = C$, como las curvas de nivel de un mapa.</p>
+<div class="caja ejemplo"><p>Resuelve $(2xy + 1)\,dx + (x^2 + 2y)\,dy = 0$.</p>
+$$\begin{aligned}M_y &= 2x = N_x && \text{es exacta}\\[4pt] F &= \int (2xy+1)\,dx = x^2y + x + g(y) && \text{integra } M\\[4pt] F_y &= x^2 + g'(y) = x^2 + 2y && \text{iguala con } N\\[4pt] g(y) &= y^2 && \text{integra } g'\end{aligned}$$
+$$\boxed{x^2y + x + y^2 = C}$$</div>
+<h3 id="bernoulli">Bernoulli</h3>
+<p>Con $n \neq 0, 1$, el cambio $v = y^{1-n}$ la convierte en lineal:</p>
+$$v' + (1-n)P(x)\,v = (1-n)Q(x)$$
+<div class="caja ejemplo"><p>Resuelve $y' + y = y^2$.</p>
+$$\begin{aligned}v &= y^{-1} && n = 2\\[4pt] v' - v &= -1 && \text{ya es lineal}\\[4pt] v &= 1 + Ce^x && \text{factor integrante } e^{-x}\end{aligned}$$
+$$\boxed{y = \frac{1}{1 + Ce^x}} \qquad \text{y también } y = 0$$</div>
+
+<h2 id="segundo-orden">Segundo orden</h2>
+<h3>Homogéneas con coeficientes constantes</h3>
+<p>En $ay'' + by' + cy = 0$ prueba $y = e^{rx}$. Queda la ecuación característica $ar^2 + br + c = 0$, y sus raíces deciden la solución.</p>
+<div class="tabla"><table>
+<tr><th>Raíces</th><th>Solución general</th><th>Ejemplo</th></tr>
+<tr><td>Reales distintas $r_1, r_2$</td><td>$C_1e^{r_1x} + C_2e^{r_2x}$</td><td>$y'' - 3y' + 2y = 0$: $r = 1, 2$</td></tr>
+<tr><td>Real repetida $r$</td><td>$(C_1 + C_2x)e^{rx}$</td><td>$y'' + 2y' + y = 0$: $r = -1$</td></tr>
+<tr><td>Complejas $\alpha \pm \beta i$</td><td>$e^{\alpha x}(C_1\cos\beta x + C_2\operatorname{sen}\beta x)$</td><td>$y'' + 2y' + 5y = 0$: $r = -1 \pm 2i$</td></tr>
+</table></div>
+<h3>No homogéneas: coeficientes indeterminados</h3>
+<p>La solución es $y = y_h + y_p$: la de la ecuación con cero a la derecha más una particular con la misma forma que el lado derecho.</p>
+<div class="tabla"><table>
+<tr><th>Lado derecho</th><th>Prueba $y_p$</th></tr>
+<tr><td>Polinomio de grado $n$</td><td>Polinomio completo de grado $n$</td></tr>
+<tr><td>$e^{kx}$</td><td>$Ae^{kx}$</td></tr>
+<tr><td>$\cos kx$ o $\operatorname{sen} kx$</td><td>$A\cos kx + B\operatorname{sen} kx$</td></tr>
+</table></div>
+<p>Si tu $y_p$ ya aparece en $y_h$, multiplícala por $x$ (o por $x^2$ si hace falta).</p>
+<div class="caja ejemplo"><p>Resuelve $y'' - 3y' + 2y = 4x$.</p>
+$$\begin{aligned}y_h &= C_1e^x + C_2e^{2x} && r = 1, 2\\[4pt] y_p &= Ax + B && \text{misma forma que } 4x\\[4pt] -3A + 2Ax + 2B &= 4x && \text{sustituye}\\[4pt] A &= 2,\; B = 3 && \text{compara coeficientes}\end{aligned}$$
+$$\boxed{y = C_1e^x + C_2e^{2x} + 2x + 3}$$</div>
+
+<h2 id="numericos">Métodos numéricos</h2>
+<p>Muchas ecuaciones no tienen una fórmula sencilla. Entonces se avanza a pasitos de tamaño $h$.</p>
+<h3>Euler</h3>
+<p>Camina en línea recta con la pendiente del punto actual y repite:</p>
+$$x_{n+1} = x_n + h, \qquad y_{n+1} = y_n + h\,f(x_n, y_n)$$
+<div class="caja ejemplo"><p>$y' = -xy$, $y(0) = 2$, con $h = 0.5$.</p>
+<div class="tabla"><table>
+<tr><th>$x_n$</th><th>$y_n$ (Euler)</th><th>Pendiente</th><th>Exacta</th><th>Error</th></tr>
+<tr><td>0.0</td><td>2.000</td><td>0.000</td><td>2.000</td><td>0.000</td></tr>
+<tr><td>0.5</td><td>2.000</td><td>−1.000</td><td>1.765</td><td>0.235</td></tr>
+<tr><td>1.0</td><td>1.500</td><td>−1.500</td><td>1.213</td><td>0.287</td></tr>
+<tr><td>1.5</td><td>0.750</td><td>−1.125</td><td>0.649</td><td>0.101</td></tr>
+</table></div>
+<p>Activa Euler en la Figura 1 y baja $h$: la línea morada se acerca a la azul.</p></div>
+<h3>Runge-Kutta de orden 4</h3>
+<p>Promedia cuatro pendientes en cada paso, así que es mucho más preciso. Es el que usan la Figura 1 y <code>campo.py</code>.</p>
+$$y_{n+1} = y_n + \frac{h}{6}\left(k_1 + 2k_2 + 2k_3 + k_4\right)$$
+$$\begin{aligned}k_1 &= f(x_n, y_n) & k_2 &= f\!\left(x_n + \tfrac h2,\; y_n + \tfrac h2 k_1\right)\\ k_3 &= f\!\left(x_n + \tfrac h2,\; y_n + \tfrac h2 k_2\right) & k_4 &= f(x_n + h,\; y_n + hk_3)\end{aligned}$$
+
+<h2 id="circuitos">Aplicación: circuitos</h2>
+<h3>Circuito RC (primer orden)</h3>
+<p>Cargar un capacitor es como llenar un tanque: entra rápido al principio y cada vez más lento. Por la ley de voltajes de Kirchhoff:</p>
+$$RC\,\frac{dv}{dt} + v = V_s \quad\Rightarrow\quad v(t) = V_s + (v_0 - V_s)\,e^{-t/\tau}, \qquad \tau = RC$$
+<div class="caja ejemplo"><p>$R = 1\text{ k}\Omega$, $C = 1\text{ mF}$, $V_s = 5\text{ V}$ y $v(0) = 0$. Entonces $\tau = 1\text{ s}$ y $v(t) = 5(1 - e^{-t})$.</p>
+<div class="tabla"><table>
+<tr><th>Tiempo</th><th>$v$</th><th>% de $V_s$</th></tr>
+<tr><td>$1\tau$</td><td>3.16 V</td><td>63.2 %</td></tr>
+<tr><td>$3\tau$</td><td>4.75 V</td><td>95.0 %</td></tr>
+<tr><td>$5\tau$</td><td>4.97 V</td><td>99.3 %</td></tr>
+</table></div>
+<p>$V_s$ es un equilibrio estable: el capacitor siempre termina ahí.</p></div>
+<h3>Circuito RLC en serie (segundo orden)</h3>
+$$\frac{d^2i}{dt^2} + \frac{R}{L}\frac{di}{dt} + \frac{1}{LC}\,i = 0, \qquad \alpha = \frac{R}{2L}, \quad \omega_0 = \frac{1}{\sqrt{LC}}$$
+<div class="tabla"><table>
+<tr><th>Condición</th><th>Raíces</th><th>Respuesta</th></tr>
+<tr><td>$\alpha \gt \omega_0$</td><td>Reales distintas</td><td>Sobreamortiguada: vuelve a cero lento, sin oscilar</td></tr>
+<tr><td>$\alpha = \omega_0$</td><td>Real repetida</td><td>Críticamente amortiguada: la más rápida sin oscilar</td></tr>
+<tr><td>$\alpha \lt \omega_0$</td><td>Complejas</td><td>Subamortiguada: oscila mientras se apaga</td></tr>
+</table></div>
+
+<h2 id="errores">Errores comunes</h2>
+<div class="tabla"><table>
+<tr><th>Error</th><th>Lo correcto</th></tr>
+<tr><td>Poner la $C$ al final, después de despejar</td><td>Va en cuanto integras: $e^{x+K} = Ce^x$, no $e^x + C$</td></tr>
+<tr><td>Usar el factor integrante sin la forma estándar</td><td>Primero deja $y'$ con coeficiente 1</td></tr>
+<tr><td>Multiplicar por $\mu$ solo un lado</td><td>Multiplica también $Q(x)$</td></tr>
+<tr><td>Olvidar el valor absoluto</td><td>$\int \frac{dy}{y} = \ln|y| + K$</td></tr>
+<tr><td>Perder soluciones al dividir</td><td>Revisa aparte dónde el divisor vale cero</td></tr>
+<tr><td>Hallar $C_1, C_2$ antes de sumar $y_p$</td><td>Usa las condiciones en $y_h + y_p$</td></tr>
+</table></div>
+
+<h2 id="ejercicios">Ejercicios con solución</h2>
+<p>Intenta cada uno antes de abrir la solución y comprueba tu respuesta derivando.</p>
+<div class="fila noimp"><button id="abrir" class="claro">Mostrar todas las soluciones</button></div>
+<ol class="ejercicios">
+<li>$y' = 3x^2 - 1$, $\;y(0) = 2$<details><summary>Ver solución</summary>Directa: $y = x^3 - x + C$ y $C = 2$. $$y = x^3 - x + 2$$</details></li>
+<li>$y' = 2xy$, $\;y(0) = 3$<details><summary>Ver solución</summary>Separable: $\ln|y| = x^2 + K$, así que $y = Ce^{x^2}$ y $C = 3$. $$y = 3e^{x^2}$$</details></li>
+<li>$y' = y^2$, $\;y(0) = 1$. ¿Hasta qué $x$ existe la solución?<details><summary>Ver solución</summary>Separable: $-\frac1y = x + K$ y $K = -1$. $$y = \frac{1}{1-x}$$ Existe solo para $x \lt 1$: ahí la curva se va a infinito.</details></li>
+<li>$y' + 3y = 6$, $\;y(0) = 0$<details><summary>Ver solución</summary>Lineal con $\mu = e^{3x}$: $(e^{3x}y)' = 6e^{3x}$, así que $y = 2 + Ce^{-3x}$ y $C = -2$. $$y = 2 - 2e^{-3x}$$</details></li>
+<li>$xy' + y = x^2$, $\;y(1) = 1$, $\;x \gt 0$<details><summary>Ver solución</summary>En forma estándar, $y' + \frac1x y = x$ y $\mu = x$. Queda $(xy)' = x^2$, así que $xy = \frac{x^3}{3} + C$ y $C = \frac23$. $$y = \frac{x^2}{3} + \frac{2}{3x}$$</details></li>
+<li>$(2x + y)\,dx + (x + 2y)\,dy = 0$<details><summary>Ver solución</summary>Exacta, porque $M_y = 1 = N_x$. Integrando $M$: $F = x^2 + xy + g(y)$, con $g'(y) = 2y$. $$x^2 + xy + y^2 = C$$</details></li>
+<li>$y' + \dfrac{y}{x} = y^2$, $\;x \gt 0$<details><summary>Ver solución</summary>Bernoulli con $v = 1/y$: $v' - \frac1x v = -1$. Con $\mu = \frac1x$ queda $v = x(C - \ln x)$. $$y = \frac{1}{x(C - \ln x)}$$ También $y = 0$.</details></li>
+<li>$y'' - y' - 6y = 0$, $\;y(0) = 1$, $\;y'(0) = 8$<details><summary>Ver solución</summary>$r = 3, -2$. Las condiciones dan $C_1 + C_2 = 1$ y $3C_1 - 2C_2 = 8$, así que $C_1 = 2$ y $C_2 = -1$. $$y = 2e^{3x} - e^{-2x}$$</details></li>
+<li>$y'' + 4y' + 4y = 0$, $\;y(0) = 1$, $\;y'(0) = 0$<details><summary>Ver solución</summary>Raíz repetida $r = -2$: $y = (C_1 + C_2x)e^{-2x}$, con $C_1 = 1$ y $C_2 = 2$. $$y = (1 + 2x)e^{-2x}$$</details></li>
+<li>$y'' + 9y = 0$, $\;y(0) = 0$, $\;y'(0) = 6$<details><summary>Ver solución</summary>$r = \pm 3i$: $y = C_1\cos 3x + C_2\operatorname{sen} 3x$, con $C_1 = 0$ y $3C_2 = 6$. $$y = 2\operatorname{sen} 3x$$</details></li>
+<li>Halla y clasifica los equilibrios de $y' = y^2 - 4$.<details><summary>Ver solución</summary>$y = \pm 2$. Entre $-2$ y $2$ la pendiente es negativa; fuera, positiva. Por eso $y = -2$ es estable y $y = 2$ es inestable.</details></li>
+<li>Un circuito RC tiene $R = 2\text{ k}\Omega$, $C = 500\ \mu\text{F}$, $V_s = 10\text{ V}$ y $v(0) = 0$. Halla $v(3\text{ s})$.<details><summary>Ver solución</summary>$\tau = RC = 1\text{ s}$ y $v(t) = 10(1 - e^{-t})$. $$v(3) = 10(1 - e^{-3}) \approx 9.50\text{ V}$$</details></li>
+</ol>
+
+<h2 id="geogebra">Cómo hacerlo en GeoGebra</h2>
+<p>Escribe cada línea por separado en la barra de entrada. Después arrastra el punto $A$ para ver cómo cambia la solución.</p>
+<pre id="codigo">f(x, y) = -x*y
+SlopeField(f)
+A = (0, 2)
+SolveODE(f, A)
+SolveODE(f, x(A), y(A), 5, 0.1)
+SolveODE(f, x(A), y(A), -5, 0.1)</pre>
+<button id="copiar" class="claro noimp">Copiar comandos</button>
+<p><code>SlopeField</code> (<code>CampoDirecciones</code>) dibuja las rayitas. <code>SolveODE</code> (<code>ResuelveEDO</code>) con un punto busca la fórmula exacta; con cinco datos aproxima la curva, y el <code>-5</code> traza el lado izquierdo.</p>
+
+<h2 id="fuentes">Para seguir estudiando</h2>
+<ul>
+<li><a href="https://tutorial.math.lamar.edu/Classes/DE/IntroBasic.aspx">Paul's Online Notes: conceptos básicos y campos de direcciones</a> (en inglés)</li>
+<li><a href="https://tutorial.math.lamar.edu/Classes/DE/IntroFirstOrder.aspx">Paul's Online Notes: ecuaciones de primer orden</a> (en inglés)</li>
+<li><a href="https://geogebra.github.io/docs/manual/en/commands/SolveODE">Manual de GeoGebra: SolveODE</a> y <a href="https://geogebra.github.io/docs/manual/en/commands/SlopeField">SlopeField</a> (en inglés)</li>
+<li><a href="https://github.com/alejandrojaviergarcia2025/ecuaciones-diferenciales">Código de esta guía en GitHub</a></li>
+</ul>
+</main>
+
 <script>
 const $ = id => document.getElementById(id);
-const ESCALA = 80;
-const X = x => 340 + ESCALA * x;
-const Y = y => 200 - ESCALA * y;
+const ESC = 80, X = x => 340 + ESC * x, Y = y => 200 - ESC * y;
 
-// Para añadir otra ecuación: agrega un objeto aquí y un <option> arriba.
+// Para añadir una ecuación, agrega una línea: texto, función y solución en LaTeX.
 const ecuaciones = [
-  { f: (x, y) => -x * y, general: 'y = C·e^(−x²/2)', c: (x, y) => y * Math.exp(x * x / 2) },
-  { f: (x, y) => x - y, general: 'y = x − 1 + C·e^(−x)', c: (x, y) => (y - x + 1) * Math.exp(x) },
-  { f: (x, y) => y * (2 - y), general: 'y = 2/(1 + C·e^(−2x))', c: (x, y) => y === 0 ? null : (2 - y) / y * Math.exp(2 * x) }
+  { t: "y' = −x·y", f: (x, y) => -x * y, s: 'y = Ce^{-x^2/2}' },
+  { t: "y' = x − y", f: (x, y) => x - y, s: 'y = x - 1 + Ce^{-x}' },
+  { t: "y' = y(2 − y)  (logística)", f: (x, y) => y * (2 - y), s: 'y = \\dfrac{2}{1 + Ce^{-2x}}' },
+  { t: "y' = 2 − y  (circuito RC)", f: (x, y) => 2 - y, s: 'y = 2 + Ce^{-x}' },
+  { t: "y' = cos x", f: x => Math.cos(x), s: 'y = \\operatorname{sen} x + C' },
+  { t: "y' = −x/y  (círculos)", f: (x, y) => -x / y, s: 'x^2 + y^2 = C' },
+  { t: "Escribir la mía…", f: null, s: null }
 ];
 let ec = ecuaciones[0], x0 = 0, y0 = 2, arrastrando = false;
 
-const num = v => { const r = Math.round(v * 100) / 100; return (r === 0 ? 0 : r).toFixed(2); };
-
-function dibujarEjes() {
-  let h = '<path d="M0 200H680M340 0V400" stroke="var(--eje)"/>';
-  for (let i = -4; i <= 4; i++) if (i) h += `<text x="${X(i)}" y="216" text-anchor="middle">${i}</text>`;
-  for (let i = -2; i <= 2; i++) if (i) h += `<text x="330" y="${Y(i) + 4}" text-anchor="end">${i}</text>`;
-  $('ejes').innerHTML = h;
+// Convierte un texto como "sin(x) - 2xy" en una función, sin usar eval
+function leer(texto) {
+  const s = texto.toLowerCase().replace(/^\s*y'\s*=/, '').replace(/[−–]/g, '-').replace(/[·×]/g, '*').replace(/,/g, '.').replace(/\s+/g, '');
+  const tk = s.match(/\d+\.?\d*|\.\d+|sqrt|sen|sin|cos|tan|exp|abs|ln|pi|[xye()+\-*\/^]/g) || [];
+  if (!s) throw Error('Escribe una ecuación, por ejemplo: sin(x) - y');
+  if (tk.join('') !== s) throw Error('No entiendo una parte. Usa x, y, números, + - * / ^ y funciones como sin, cos, exp, ln, sqrt.');
+  const fn = { sqrt: Math.sqrt, sen: Math.sin, sin: Math.sin, cos: Math.cos, tan: Math.tan, exp: Math.exp, abs: Math.abs, ln: Math.log };
+  let i = 0;
+  const pide = c => { if (tk[i++] !== c) throw Error(`Falta un "${c}".`); };
+  const suma = () => { let a = prod(); while (tk[i] === '+' || tk[i] === '-') { const o = tk[i++], l = a, r = prod(); a = o === '+' ? (x, y) => l(x, y) + r(x, y) : (x, y) => l(x, y) - r(x, y); } return a; };
+  const prod = () => { let a = signo(); while (tk[i] && !'+-)^'.includes(tk[i])) { const d = tk[i] === '/'; if (d || tk[i] === '*') i++; const l = a, r = signo(); a = d ? (x, y) => l(x, y) / r(x, y) : (x, y) => l(x, y) * r(x, y); } return a; };
+  const signo = () => { if (tk[i] === '-') { i++; const a = signo(); return (x, y) => -a(x, y); } if (tk[i] === '+') { i++; return signo(); } return pot(); };
+  const pot = () => { const b = atomo(); if (tk[i] !== '^') return b; i++; const e = signo(); return (x, y) => Math.pow(b(x, y), e(x, y)); };
+  const atomo = () => {
+    const t = tk[i++];
+    if (t === undefined) throw Error('La ecuación está incompleta.');
+    if (t === '(') { const a = suma(); pide(')'); return a; }
+    if (t === 'x') return x => x;
+    if (t === 'y') return (x, y) => y;
+    if (t === 'e') return () => Math.E;
+    if (t === 'pi') return () => Math.PI;
+    if (fn[t]) { pide('('); const a = suma(); pide(')'); return (x, y) => fn[t](a(x, y)); }
+    if (/^[\d.]/.test(t)) { const n = parseFloat(t); return () => n; }
+    throw Error(`No esperaba "${t}" ahí.`);
+  };
+  const r = suma();
+  if (i < tk.length) throw Error(`Sobra un "${tk[i]}".`);
+  return r;
 }
 
-function dibujarCampo() {
+const num = v => { const r = Math.round(v * 100) / 100; return (r === 0 ? 0 : r).toFixed(2); };
+
+function ejes() {
+  let h = '<path d="M0 200H680M340 0V400" stroke="#8a9ab5"/>';
+  for (let i = -4; i <= 4; i++) if (i) h += `<text x="${X(i)}" y="217" text-anchor="middle">${i}</text>`;
+  for (let i = -2; i <= 2; i++) if (i) h += `<text x="322" y="${Y(i) + 5}" text-anchor="end">${i}</text>`;
+  $('ejes').innerHTML = h + '<text x="668" y="192">x</text><text x="348" y="14">y</text>';
+}
+
+function campo() {
   let d = '';
   for (let i = -8; i <= 8; i++) for (let j = -4; j <= 4; j++) {
-    const x = i / 2, y = j / 2, t = Math.atan(ec.f(x, y));
-    const u = 12 * Math.cos(t), v = 12 * Math.sin(t);
-    d += `M${X(x) - u} ${Y(y) + v}L${X(x) + u} ${Y(y) - v}`;
+    const x = i / 2, y = j / 2, m = ec.f(x, y);
+    if (Number.isNaN(m)) continue;
+    const t = Math.atan(m), u = 12 * Math.cos(t), v = 12 * Math.sin(t);
+    d += `M${(X(x) - u).toFixed(1)} ${(Y(y) + v).toFixed(1)}L${(X(x) + u).toFixed(1)} ${(Y(y) - v).toFixed(1)}`;
   }
   $('campo').innerHTML = `<path d="${d}" stroke="#7fa3d1" stroke-width="1.5"/>`;
 }
 
+const pt = (x, y) => `${X(x).toFixed(1)},${Y(y).toFixed(1)}`;
+
 // Runge-Kutta 4 desde el punto inicial; h negativo avanza a la izquierda
-function resolver(h) {
-  const f = ec.f, puntos = [];
+function rk4(h) {
+  const f = ec.f, p = [];
   let x = x0, y = y0;
   while (Math.abs(x) <= 4.25 && Math.abs(y) <= 3) {
-    puntos.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);
-    const k1 = f(x, y), k2 = f(x + h / 2, y + h * k1 / 2);
-    const k3 = f(x + h / 2, y + h * k2 / 2), k4 = f(x + h, y + h * k3);
-    y += h * (k1 + 2 * k2 + 2 * k3 + k4) / 6;
-    x += h;
+    p.push(pt(x, y));
+    const a = f(x, y), b = f(x + h / 2, y + h * a / 2), c = f(x + h / 2, y + h * b / 2), d = f(x + h, y + h * c);
+    const dy = h * (a + 2 * b + 2 * c + d) / 6;
+    if (!Number.isFinite(dy) || Math.abs(dy) > 0.4 || (ec.f(x, y + dy) * a < 0 && Math.abs(a) > 8)) break;
+    y += dy; x += h;
   }
-  return puntos;
+  return p;
 }
 
-function actualizar() {
-  const m = ec.f(x0, y0), t = Math.atan(m), u = 60 * Math.cos(t), v = 60 * Math.sin(t);
-  $('curva').setAttribute('d', 'M' + resolver(-0.02).reverse().concat(resolver(0.02)).join('L'));
-  const atributos = { x1: X(x0) - u, y1: Y(y0) + v, x2: X(x0) + u, y2: Y(y0) - v };
-  for (const a in atributos) $('tangente').setAttribute(a, atributos[a]);
-  $('punto').setAttribute('cx', X(x0));
-  $('punto').setAttribute('cy', Y(y0));
-  const c = ec.c(x0, y0);
+function euler() {
+  const h = +$('h').value, p = [];
+  let x = x0, y = y0, marcas = '';
+  while (x <= 4.25 && Math.abs(y) <= 6 && Number.isFinite(y)) {
+    p.push(pt(x, y)); marcas += `M${X(x) - 3} ${Y(y)}h6M${X(x)} ${Y(y) - 3}v6`;
+    y += h * ec.f(x, y); x += h;
+  }
+  return 'M' + p.join('L') + marcas;
+}
+
+// Isóclina f(x, y) = k: busca cambios de signo en los bordes de una cuadrícula
+function isoclina() {
+  const k = +$('k').value, p = 0.1, g = (x, y) => ec.f(x, y) - k;
+  let d = '';
+  for (let i = -43; i < 43; i++) for (let j = -25; j < 25; j++) {
+    const x = i * p + 0.0003, y = j * p + 0.0007;
+    const e = [[x, y], [x + p, y], [x + p, y + p], [x, y + p]], v = e.map(q => g(...q)), c = [];
+    for (let n = 0; n < 4; n++) {
+      const m = (n + 1) % 4;
+      if (v[n] * v[m] < 0 && Math.abs(v[n] - v[m]) < 20) { const t = v[n] / (v[n] - v[m]); c.push(pt(e[n][0] + t * (e[m][0] - e[n][0]), e[n][1] + t * (e[m][1] - e[n][1]))); }
+    }
+    if (c.length === 2) d += `M${c[0]}L${c[1]}`;
+  }
+  return d;
+}
+
+function formula(el, tex) { if (window.katex) katex.render(tex, el, { throwOnError: false }); else el.textContent = tex; }
+
+function dibujar() {
+  const m = ec.f(x0, y0), t = Math.atan(m), u = 60 * Math.cos(t), v = 60 * Math.sin(t), ok = !Number.isNaN(m);
+  const p = rk4(-0.01).reverse().concat(rk4(0.01));
+  $('curva').setAttribute('d', ok && p.length ? 'M' + p.join('L') : '');
+  $('euler').setAttribute('d', ok && $('ver-euler').checked ? euler() : '');
+  const a = ok ? { x1: X(x0) - u, y1: Y(y0) + v, x2: X(x0) + u, y2: Y(y0) - v } : { x1: 0, y1: 0, x2: 0, y2: 0 };
+  for (const n in a) $('tangente').setAttribute(n, a[n]);
+  $('punto').setAttribute('cx', X(x0)); $('punto').setAttribute('cy', Y(y0));
+  if (document.activeElement !== $('ix')) $('ix').value = x0;
+  if (document.activeElement !== $('iy')) $('iy').value = y0;
   $('d-punto').textContent = `(${num(x0)}, ${num(y0)})`;
-  $('d-pendiente').textContent = num(m);
-  $('d-general').textContent = ec.general;
-  $('d-c').textContent = c === null ? 'No aplica: y = 0' : num(c);
+  $('d-pendiente').textContent = Number.isFinite(m) ? num(m) : 'No definida';
+  if (ec.s) formula($('d-general'), ec.s); else $('d-general').textContent = 'Hállala con la sección 4';
 }
+function dibujarIso() { $('iso').setAttribute('d', $('ver-iso').checked ? isoclina() : ''); }
+function todo() { $('guardadas').innerHTML = ''; campo(); dibujarIso(); dibujar(); }
 
+const limita = (v, l) => Math.max(-l, Math.min(l, Math.round(v * 10) / 10)) || 0;
 function mover(e) {
   const r = $('grafico').getBoundingClientRect();
-  const ajustar = (v, lim) => Math.max(-lim, Math.min(lim, Math.round(v * 10) / 10));
-  x0 = ajustar(((e.clientX - r.left) / r.width * 680 - 340) / ESCALA, 4);
-  y0 = ajustar((200 - (e.clientY - r.top) / r.height * 400) / ESCALA, 2.4);
-  actualizar();
+  x0 = limita(((e.clientX - r.left) / r.width * 680 - 340) / ESC, 4);
+  y0 = limita((200 - (e.clientY - r.top) / r.height * 400) / ESC, 2.4);
+  dibujar();
+}
+function propia() {
+  try { const f = leer($('propia').value); ec = { f, s: null }; $('error').textContent = ''; todo(); }
+  catch (err) { $('error').textContent = err.message; }
 }
 
+$('ecuacion').innerHTML = ecuaciones.map((q, i) => `<option value="${i}">${q.t}</option>`).join('');
+$('ecuacion').addEventListener('change', e => {
+  const q = ecuaciones[+e.target.value];
+  $('caja-propia').hidden = !!q.f; $('error').textContent = '';
+  if (q.f) { ec = q; todo(); } else propia();
+});
+$('propia').addEventListener('input', propia);
+$('ix').addEventListener('input', e => { if (e.target.value !== '') { x0 = limita(+e.target.value, 4); dibujar(); } });
+$('iy').addEventListener('input', e => { if (e.target.value !== '') { y0 = limita(+e.target.value, 2.4); dibujar(); } });
+for (const id of ['ix', 'iy']) $(id).addEventListener('blur', () => setTimeout(dibujar));
 $('grafico').addEventListener('pointerdown', e => { arrastrando = true; $('grafico').setPointerCapture(e.pointerId); mover(e); });
 $('grafico').addEventListener('pointermove', e => { if (arrastrando) mover(e); });
-for (const fin of ['pointerup', 'pointercancel']) $('grafico').addEventListener(fin, () => { arrastrando = false; });
-$('ecuacion').addEventListener('change', e => { ec = ecuaciones[+e.target.value]; $('guardadas').innerHTML = ''; dibujarCampo(); actualizar(); });
+for (const f of ['pointerup', 'pointercancel']) $('grafico').addEventListener(f, () => { arrastrando = false; });
 $('guardar').addEventListener('click', () => { const p = $('curva').cloneNode(); p.removeAttribute('id'); p.setAttribute('stroke-width', '1.5'); $('guardadas').appendChild(p); });
 $('borrar').addEventListener('click', () => { $('guardadas').innerHTML = ''; });
+$('ver-iso').addEventListener('change', dibujarIso);
+$('ver-euler').addEventListener('change', dibujar);
+$('k').addEventListener('input', e => { $('k-out').textContent = e.target.value; $('ver-iso').checked = true; dibujarIso(); });
+$('h').addEventListener('input', e => { $('h-out').textContent = e.target.value; $('ver-euler').checked = true; dibujar(); });
 
-dibujarEjes(); dibujarCampo(); actualizar();
+const soluciones = [...document.querySelectorAll('.ejercicios details')];
+const poner = v => { soluciones.forEach(d => { d.open = v; }); $('abrir').textContent = v ? 'Ocultar todas las soluciones' : 'Mostrar todas las soluciones'; };
+$('abrir').addEventListener('click', () => poner(!soluciones.every(d => d.open)));
+$('pdf').addEventListener('click', () => window.print());
+$('copiar').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('codigo').textContent); $('copiar').textContent = 'Copiado'; }
+  catch { getSelection().selectAllChildren($('codigo')); $('copiar').textContent = 'Seleccionado: presiona Ctrl + C'; }
+  setTimeout(() => { $('copiar').textContent = 'Copiar comandos'; }, 2500);
+});
+
+ejes(); todo();
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.renderMathInElement) renderMathInElement(document.querySelector('main'), { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+  dibujar();
+});
 </script>
 </body>
 </html>
